@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" role="img" aria-label="태블릿으로 AI와 함께 공부하는 모습 그림">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF2F8"/><stop offset="1" stop-color="#DCE7F5"/></linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F2F4F6"/></linearGradient>
+  </defs>
+  <rect width="520" height="440" rx="28" fill="url(#bg)"/>
+  <circle cx="430" cy="80" r="46" fill="#00A4A7" opacity=".15"/>
+  <circle cx="80" cy="370" r="60" fill="#005BAB" opacity=".08"/>
+  <!-- 책 -->
+  <g transform="translate(40 300)">
+    <rect width="150" height="22" rx="5" fill="#0B2559"/>
+    <rect y="-22" x="8" width="140" height="22" rx="5" fill="#00A4A7"/>
+    <rect y="-44" x="2" width="146" height="22" rx="5" fill="#005BAB"/>
+    <rect y="-38" x="14" width="60" height="4" rx="2" fill="#fff" opacity=".7"/>
+  </g>
+  <!-- 태블릿 -->
+  <g transform="translate(150 70) rotate(-4)">
+    <rect width="250" height="300" rx="26" fill="#252525"/>
+    <rect x="14" y="16" width="222" height="268" rx="14" fill="url(#scr)"/>
+    <rect x="34" y="42" width="140" height="34" rx="12" fill="#E5E8EB"/>
+    <rect x="46" y="54" width="100" height="10" rx="5" fill="#8B95A1"/>
+    <rect x="76" y="94" width="140" height="56" rx="12" fill="#0B2559"/>
+    <rect x="90" y="108" width="100" height="9" rx="4.5" fill="#fff" opacity=".9"/>
+    <rect x="90" y="124" width="70" height="9" rx="4.5" fill="#fff" opacity=".6"/>
+    <rect x="34" y="168" width="150" height="34" rx="12" fill="#E5E8EB"/>
+    <rect x="46" y="180" width="80" height="10" rx="5" fill="#8B95A1"/>
+    <rect x="34" y="226" width="182" height="38" rx="12" fill="#fff" stroke="#E5E8EB" stroke-width="2"/>
+    <text x="50" y="251" font-family="Pretendard,'Noto Sans KR',sans-serif" font-size="15" fill="#6B7684">내 생각을 먼저 적어요…</text>
+  </g>
+  <!-- 로봇 -->
+  <g transform="translate(370 230)">
+    <line x1="50" y1="0" x2="50" y2="-22" stroke="#0B2559" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="50" cy="-26" r="8" fill="#00A4A7"/>
+    <rect width="100" height="80" rx="24" fill="#fff" stroke="#0B2559" stroke-width="5"/>
+    <circle cx="32" cy="38" r="9" fill="#0B2559"/><circle cx="68" cy="38" r="9" fill="#0B2559"/>
+    <path d="M36 58 Q50 68 64 58" fill="none" stroke="#0B2559" stroke-width="5" stroke-linecap="round"/>
+    <rect x="12" y="88" width="76" height="60" rx="18" fill="#005BAB"/>
+    <circle cx="50" cy="118" r="10" fill="#fff" opacity=".85"/>
+  </g>
+  <!-- 말풍선 -->
+  <g transform="translate(330 120)">
+    <rect width="150" height="56" rx="16" fill="#fff"/>
+    <path d="M110 56 L122 72 L126 56 Z" fill="#fff"/>
+    <text x="75" y="35" text-anchor="middle" font-family="Pretendard,'Noto Sans KR',sans-serif" font-size="18" font-weight="700" fill="#0B2559">정말 맞을까?</text>
+  </g>
+  <!-- 반짝 -->
+  <path d="M110 110 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6z" fill="#FFC83D"/>
+  <path d="M470 330 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z" fill="#FFC83D"/>
+</svg>

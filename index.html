@@ -63,7 +63,7 @@
   .btn:disabled{background:#B0B8C1;color:#fff;cursor:not-allowed}
   .btn:active{transform:scale(.98)}
 
-  .hero{padding:100px 0 90px;text-align:center;background:linear-gradient(180deg,#fff 0%,var(--navy-soft) 100%)}
+  .hero{padding:72px 0 72px;background:linear-gradient(180deg,#fff 0%,var(--navy-soft) 100%)}
   .hero .school{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px}
   .hero .school img{width:26px;height:26px;border-radius:50%}
   .hero h1{font-size:clamp(40px,7vw,76px);line-height:1.12;letter-spacing:-.045em;margin:22px 0 18px;color:var(--navy);font-weight:800}
@@ -229,6 +229,35 @@
     .grid,.sit{gap:20px}
   }
   @media (max-width:520px){ .ox{grid-template-columns:1fr} .stepper button{padding:10px} .stepper .s-no:after{content:none!important} .step-panel{padding:22px} }
+  .brand .school-l{height:32px;width:32px;border-radius:50%}
+  .brand .smoe-l{height:24px;width:auto;border-radius:0}
+  .brand .bt{padding-left:10px;border-left:1px solid var(--line)}
+  .tabbar{border-top:1px solid var(--line)}
+  .tabs-top{display:flex;gap:4px;max-width:1040px;margin:0 auto;padding:0 22px;overflow-x:auto}
+  .tabs-top button{font:inherit;font-size:16px;font-weight:700;background:none;border:0;border-bottom:3px solid transparent;color:var(--sub);padding:14px 16px 11px;cursor:pointer;white-space:nowrap;transition:color var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+  .tabs-top button:hover{color:var(--ink)}
+  .tabs-top button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--navy)}
+  .hero{text-align:left}
+  .hero h1{font-size:clamp(34px,4.6vw,56px)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .hero .search,.hero .results{margin-left:0}
+  .hero .chips{justify-content:flex-start}
+  .hero .empty{text-align:left}
+  .hero p.sub{margin-left:0}
+  .hero-fig{margin:0}
+  .hero-fig>img{width:100%;display:block;border-radius:var(--radius);box-shadow:var(--shadow)}
+  .hero-fig figcaption{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13.5px;color:var(--sub)}
+  .hero-fig figcaption img{height:30px;border-radius:4px;background:#fff}
+  .home-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:56px;padding-bottom:80px}
+  .hc{position:relative;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:24px 56px 24px 24px;cursor:pointer;box-shadow:var(--shadow);transition:border-color var(--dur) var(--ease)}
+  .hc:hover,.hc:focus-visible{border-color:var(--navy)}
+  .hc-t{display:block;font-size:21px;font-weight:800;color:var(--ink)}
+  .hc-d{display:block;font-size:14.5px;color:var(--sub);margin-top:4px}
+  .hc .arr{position:absolute;right:22px;top:50%;margin-top:-12px;font-size:20px;color:var(--navy);transition:transform var(--dur) var(--ease)}
+  .hc:hover .arr,.hc:focus-visible .arr{transform:translateX(4px)}
+  .settings-sec{padding:40px 0;border-top:1px solid var(--line)}
+  .ai-note{color:#fff}
+  @media (max-width:860px){ .hero-grid,.home-cards{grid-template-columns:1fr} .brand .bt{display:none} .hero{padding:56px 0} }
   [hidden]{display:none !important}
 </style>
 </head>
@@ -236,21 +265,23 @@
 <a href="#main" class="sr skip">본문 바로가기</a>
 <header>
   <div class="bar">
-    <a class="brand" href="#top"><img src="images/seokchon.jpg" alt="">우리 학교 가이드북</a>
-    <nav aria-label="바로가기">
-      <a href="#values">다섯 가지 약속</a>
-      <a href="#steps">세 단계</a>
-      <a href="#guide">생성형 AI</a>
-      <a href="#situations">상황별</a>
-      <a href="#quiz">OX 퀴즈</a>
-      <a href="#pledge">나의 다짐</a>
-    </nav>
+    <a class="brand" href="#home" data-tab="home"><img class="school-l" src="images/seokchon.jpg" alt="서울석촌초등학교 교표"><img class="smoe-l" src="images/logo-smoe.png" alt="서울특별시교육청"><span class="bt">우리 학교 가이드북</span></a>
+  </div>
+  <div class="tabbar">
+    <div class="tabs-top" role="tablist" aria-label="메뉴">
+      <button role="tab" id="t-home" aria-controls="tab-home" aria-selected="true" data-tab="home">홈</button>
+      <button role="tab" id="t-values" aria-controls="tab-values" aria-selected="false" tabindex="-1" data-tab="values">핵심가치</button>
+      <button role="tab" id="t-situations" aria-controls="tab-situations" aria-selected="false" tabindex="-1" data-tab="situations">상황별 가이드</button>
+      <button role="tab" id="t-check" aria-controls="tab-check" aria-selected="false" tabindex="-1" data-tab="check">자기 점검</button>
+    </div>
   </div>
 </header>
 
 <main id="main">
+  <div class="tabpanel" id="tab-home" role="tabpanel" aria-labelledby="t-home">
   <div class="hero" id="top">
-    <div class="wrap">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
       <span class="school"><img src="images/seokchon.jpg" alt="서울석촌초등학교 교표">서울석촌초등학교 · 초등학생 편</span>
       <h1>AI는 도와주는 도구,<br><em>주인공은 언제나 나.</em></h1>
       <p class="sub">서울특별시교육청 AI·에듀테크 가이드라인을 우리 눈높이로 정리했어요. 궁금한 낱말을 검색해 보세요.</p>
@@ -265,9 +296,21 @@
       </div>
       <ul class="results" id="results" aria-live="polite"></ul>
       <p class="empty" id="empty" hidden>찾는 내용이 없어요. 다른 낱말로 검색해 보세요.</p>
+      </div>
+      <figure class="hero-fig">
+        <img src="images/hero.svg" alt="태블릿으로 AI와 함께 공부하는 모습을 그린 그림">
+        <figcaption><img src="images/ai-mark.svg" alt="AI 생성 표시">이 그림은 AI로 생성되었습니다.</figcaption>
+      </figure>
     </div>
   </div>
+  <div class="wrap home-cards">
+    <button class="hc" type="button" data-tab="values"><span class="hc-t">핵심가치</span><span class="hc-d">다섯 가지 약속과 생성형 AI 핵심 가이드</span><span class="arr" aria-hidden="true">→</span></button>
+    <button class="hc" type="button" data-tab="situations"><span class="hc-t">상황별 가이드</span><span class="hc-d">쓰기 전·중·후 세 단계와 수업·과제·시험·집</span><span class="arr" aria-hidden="true">→</span></button>
+    <button class="hc" type="button" data-tab="check"><span class="hc-t">자기 점검</span><span class="hc-d">OX 퀴즈와 나의 AI 사용 다짐</span><span class="arr" aria-hidden="true">→</span></button>
+  </div>
+  </div>
 
+  <div class="tabpanel" id="tab-values" role="tabpanel" aria-labelledby="t-values" hidden>
   <section id="values">
     <div class="wrap">
       <div class="head">
@@ -279,7 +322,21 @@
     </div>
   </section>
 
-  <section id="steps" class="alt">
+  <section id="guide" class="alt">
+    <div class="wrap">
+      <div class="head">
+        <div class="eyebrow">생성형 AI 핵심 가이드</div>
+        <h2>이것만은 꼭 기억해요</h2>
+        <p class="lead">질문을 누르면 그 자리에서 답이 펼쳐지고, 다시 누르면 접혀요.</p>
+      </div>
+      <div class="acc" id="acc"></div>
+    </div>
+  </section>
+
+  </div>
+
+  <div class="tabpanel" id="tab-situations" role="tabpanel" aria-labelledby="t-situations" hidden>
+  <section id="steps">
     <div class="wrap">
       <div class="head">
         <div class="eyebrow">세 단계 습관</div>
@@ -295,17 +352,6 @@
     </div>
   </section>
 
-  <section id="guide">
-    <div class="wrap">
-      <div class="head">
-        <div class="eyebrow">생성형 AI 핵심 가이드</div>
-        <h2>이것만은 꼭 기억해요</h2>
-        <p class="lead">질문을 누르면 그 자리에서 답이 펼쳐지고, 다시 누르면 접혀요.</p>
-      </div>
-      <div class="acc" id="acc"></div>
-    </div>
-  </section>
-
   <section id="situations" class="alt">
     <div class="wrap">
       <div class="head">
@@ -318,6 +364,9 @@
     </div>
   </section>
 
+  </div>
+
+  <div class="tabpanel" id="tab-check" role="tabpanel" aria-labelledby="t-check" hidden>
   <section id="quiz">
     <div class="wrap">
       <div class="head" style="text-align:center">
@@ -347,7 +396,9 @@
     </div>
   </section>
 
-  <section style="padding:56px 0">
+  </div>
+
+  <section class="settings-sec">
     <div class="wrap">
       <div class="eyebrow" style="margin-bottom:12px">보기 설정 · 누르면 바로 적용돼요</div>
       <div class="settings">
@@ -367,7 +418,8 @@
       <img class="ai" src="images/ai-mark.svg" alt="서울특별시교육청 AI 생성 표시">
     </div>
     <p>출처: 서울특별시교육청 「AI·에듀테크 공교육 도입 및 활용 가이드라인」 v1.0 · <a href="guideline.pdf" target="_blank" rel="noopener">원문 PDF 보기</a></p>
-    <p>초등학교 내용을 학생 눈높이로 고쳐 쓰고, 각 내용에 원문 쪽수를 달았어요. 이 누리집은 생성형 AI의 도움을 받아 만들었습니다. 실제 학생 정보는 담지 않았어요.</p>
+    <p class="ai-note"><strong>이 누리집의 글과 그림은 생성형 AI를 활용해 생성되었습니다.</strong></p>
+    <p>초등학교 내용을 학생 눈높이로 고쳐 쓰고, 각 내용에 원문 쪽수를 달았어요. 실제 학생 정보는 담지 않았어요.</p>
   </div>
 </footer>
 
@@ -385,6 +437,29 @@ function arrowBtn(text, arrow, cls){
   const b = el('button', cls || 'btn'); b.type = 'button';
   b.append(el('span','lbl',text), ' '); const a = el('span','arr',arrow); a.setAttribute('aria-hidden','true'); b.append(a); return b;
 }
+
+/* ---------- 상단 탭 ---------- */
+const TABS = ['home','values','situations','check'];
+function showTab(name, target){
+  TABS.forEach(t => {
+    const on = t === name, b = $(`t-${t}`);
+    b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+    $(`tab-${t}`).hidden = !on;
+  });
+  if(location.hash !== '#' + name) history.replaceState(null, '', '#' + name);
+  const el2 = target ? document.querySelector(target) : null;
+  if(el2) el2.scrollIntoView(); else window.scrollTo(0, 0);
+}
+document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); showTab(b.dataset.tab); }));
+document.querySelector('.tabs-top').addEventListener('keydown', e => {
+  if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const cur = TABS.findIndex(t => $(`t-${t}`).getAttribute('aria-selected') === 'true');
+  const nx = TABS[(cur + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length];
+  showTab(nx); $(`t-${nx}`).focus();
+});
+const SECTION_TAB = {'#values':'values','#guide':'values','#steps':'situations','#situations':'situations','#quiz':'check','#pledge':'check'};
+const h0 = location.hash.slice(1);
+if(TABS.includes(h0) && h0 !== 'home') showTab(h0);
 
 /* ---------- 토스트: 작업을 막지 않고 한쪽에 쌓기, 많으면 펼쳐 보기 ---------- */
 const toasts = $('toasts');
@@ -448,9 +523,9 @@ function renderStep(){
   const prev = arrowBtn('이전 단계','←','btn light');
   prev.querySelector('.arr').remove(); prev.prepend(Object.assign(el('span','arr','←'),{}), ' ');
   if(stepNow === 0) prev.style.visibility = 'hidden';
-  const next = arrowBtn(stepNow < 2 ? '다음 단계' : '생성형 AI 가이드 보기','→');
+  const next = arrowBtn(stepNow < 2 ? '다음 단계' : '상황별로 보기','→');
   prev.addEventListener('click', () => go(stepNow - 1));
-  next.addEventListener('click', () => stepNow < 2 ? go(stepNow + 1) : $('guide').scrollIntoView());
+  next.addEventListener('click', () => stepNow < 2 ? go(stepNow + 1) : $('situations').scrollIntoView());
   nav.append(prev, next); panel.append(nav);
 }
 function go(i){ seen.add(i); stepNow = i; renderStep(); }
@@ -624,7 +699,7 @@ function search(raw){
     const t = el('div','r-title'); t.append(hl(it.title,q));
     const b = el('p','r-body'); b.append(hl(it.body,q));
     const links = el('div','r-links');
-    const a1 = el('a',null,'이 내용으로 가기 →'); a1.href = it.go;
+    const a1 = el('a',null,'이 내용으로 가기 →'); a1.href = it.go; a1.addEventListener('click', e => { e.preventDefault(); showTab(SECTION_TAB[it.go], it.go); });
     const a2 = el('a',null,`원문 ${it.p}쪽 보기 ↗`); a2.href = `${PDF}#page=${it.p}`; a2.target = '_blank'; a2.rel = 'noopener';
     links.append(a1, a2); li.append(t, b, links); ul.append(li);
   });
